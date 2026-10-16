@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792006577089,
+      "tag": "0000_day1_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792006578263,
+      "tag": "0001_day2_peak_hours_priority",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792037184645,
+      "tag": "0002_day3_verification_ratings",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792039098994,
+      "tag": "0003_day3a_documents_to_object_store",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792039105162,
+      "tag": "0004_day3b_driver_profiles_push",
+      "breakpoints": true
+    }
+  ]
+}
