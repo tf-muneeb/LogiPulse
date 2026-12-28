@@ -1,6 +1,6 @@
 # LogiPulse: Winning Strategy & Build Plan
 
-Hackathon: SENTEC · The Engineer's Code 2025 · The Web Forces
+Hackathon: SENTEC · The Engineer's Code 2026 · The Web Forces
 Product: courier & last-mile delivery platform with three connected role dashboards (Customer, Rider, Admin).
 
 ## 1. What the judges actually score (100 pts) and how we take each point

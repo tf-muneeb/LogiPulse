@@ -137,7 +137,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
           <ThemeSwitcher />
         </div>
         <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-10">{children}</div>
-        <p className="text-center text-xs text-faint">SENTEC · The Engineer&apos;s Code 2025 · The Web Forces</p>
+        <p className="text-center text-xs text-faint">SENTEC · The Engineer&apos;s Code 2026 · The Web Forces</p>
       </section>
     </div>
   );
