@@ -61,6 +61,8 @@ npm run build && npm start
 
 Re-seed right before presenting (`npm run db:seed`). Waiting orders escalate with time by design, so a fresh seed gives a realistic NORMAL / HIGH / URGENT mix. Seeding also uploads placeholder driver documents to Cloudinary, so the operations review screen has real images to open.
 
+On a public demo that stays up, set `DEMO_MODE=1`. Open orders with no activity for an hour are then moved back to a few minutes ago (at their booked priority) the next time a dashboard loads, instead of showing weeks of waiting. It rewrites order times, so leave it unset anywhere real orders live.
+
 ### Environment
 
 | Variable | Purpose | Required |
