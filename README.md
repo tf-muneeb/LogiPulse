@@ -1,6 +1,6 @@
 # LogiPulse
 
-Courier and last-mile delivery platform built for **SENTEC · The Engineer's Code 2025 · The Web Forces**.
+Courier and last-mile delivery platform built for **SENTEC · The Engineer's Code 2026 · The Web Forces**.
 
 Three connected dashboards — **Customer**, **Rider**, **Operations** — share one PostgreSQL database and one live event stream, so an action in any dashboard appears in the others within about a second.
 

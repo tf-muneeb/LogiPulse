@@ -9,5 +9,5 @@ export const SITE = {
   /** Shown in the footer only when configured, so the site never advertises an inbox nobody reads. */
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
   city: "Karachi",
-  credit: "SENTEC · The Engineer's Code 2025 · The Web Forces",
+  credit: "SENTEC · The Engineer's Code 2026 · The Web Forces",
 };
