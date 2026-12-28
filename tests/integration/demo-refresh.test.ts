@@ -7,6 +7,7 @@ import { pool, sql } from "./helpers";
 const AGE = "75 days";
 let demo: typeof import("@/server/demo");
 let orders: typeof import("@/server/orders");
+let stats: typeof import("@/server/stats");
 let app: typeof import("@/db");
 
 type Row = { id: number; status: string; priority: string; age_min: number };
@@ -17,6 +18,7 @@ const open = () =>
 before(async () => {
   demo = await import("@/server/demo");
   orders = await import("@/server/orders");
+  stats = await import("@/server/stats");
   app = await import("@/db");
   // Let the open queue sit untouched for 75 days, and let it escalate as it does live.
   const ids = (await open()).map((r) => r.id);
@@ -62,7 +64,26 @@ describe("demo refresh", () => {
     assert.deepEqual(await gaps(), gapsBefore);
   });
 
+  it("rolls old history into the last week, so the 24-hour figures are never empty", async () => {
+    await sql(`update orders set created_at = created_at - interval '${AGE}', accepted_at = accepted_at - interval '${AGE}',
+      picked_up_at = picked_up_at - interval '${AGE}', in_transit_at = in_transit_at - interval '${AGE}',
+      delivered_at = delivered_at - interval '${AGE}', cancelled_at = cancelled_at - interval '${AGE}'
+      where status in ('DELIVERED','CANCELLED')`);
+    const durations = () => sql(`select id, delivered_at - created_at as d from orders where status = 'DELIVERED' order by id`);
+    const before = await durations();
+    assert.equal((await stats.adminOverview()).today.delivered, 0);
+
+    await orders.runEscalation(true);
+
+    assert.ok((await stats.adminOverview()).today.delivered > 0);
+    const outside = await sql(`select id from orders where status in ('DELIVERED','CANCELLED')
+      and (coalesce(delivered_at, cancelled_at) > now() or coalesce(delivered_at, cancelled_at) <= now() - interval '7 days')`);
+    assert.deepEqual(outside, []);
+    assert.deepEqual(await durations(), before);
+  });
+
   it("leaves recent orders alone", async () => {
     assert.equal(await demo.refreshStaleDemoOrders(), 0);
+    assert.equal(await demo.rollDemoHistory(), 0);
   });
 });

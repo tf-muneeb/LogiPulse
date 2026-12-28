@@ -29,7 +29,7 @@ import {
 } from "@/lib/domain";
 import { boundingBox, haversineKm } from "@/lib/geo";
 import type { Session } from "@/lib/session";
-import { demoMode, refreshStaleDemoOrders } from "./demo";
+import { demoMode, refreshStaleDemoOrders, rollDemoHistory } from "./demo";
 import { emit, toLive } from "./events";
 import { ApiError, errors } from "./http";
 import { rateLimit } from "./rate-limit";
@@ -748,7 +748,10 @@ export async function runEscalation(force = false) {
   if (!force && Date.now() - lastEscalation < 20_000) return 0;
   lastEscalation = Date.now();
   // First, so a stale demo order is made current again rather than escalated.
-  if (demoMode()) await refreshStaleDemoOrders();
+  if (demoMode()) {
+    await refreshStaleDemoOrders();
+    await rollDemoHistory();
+  }
   const toHigh = await db
     .update(orders)
     .set({ priority: "HIGH", escalatedAt: new Date(), updatedAt: new Date(), version: sql`${orders.version} + 1` })
