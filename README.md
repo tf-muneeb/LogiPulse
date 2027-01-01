@@ -1,6 +1,14 @@
 # LogiPulse
 
-Courier and last-mile delivery platform built for **SENTEC · The Engineer's Code 2025 · The Web Forces**.
+Courier and last-mile delivery platform built for **SENTEC · The Engineer's Code 2026 · The Web Forces**, where it won 1st prize.
+
+**Live site:** https://nedhackathon.vercel.app/
+
+<p align="center">
+  <img src="docs/screenshots/operations.webp" alt="Operations dashboard with live city map" width="270">
+  <img src="docs/screenshots/rider.webp" alt="Rider view of nearby requests" width="270">
+  <img src="docs/screenshots/home.webp" alt="Landing page" width="270">
+</p>
 
 Three connected dashboards — **Customer**, **Rider**, **Operations** — share one PostgreSQL database and one live event stream, so an action in any dashboard appears in the others within about a second.
 
