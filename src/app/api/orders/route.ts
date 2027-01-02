@@ -3,10 +3,10 @@ import { createOrder, listAllOrders, listCustomerOrders, listRiderJobs, runEscal
 import { adminOrdersZ, createOrderZ } from "@/lib/validation";
 
 export const GET = handler({}, async ({ req, session }) => {
+  // Opportunistic, for every role: a failed pass must never cost anyone their order list.
+  await runEscalation().catch((e) => console.error("[escalation]", e));
   if (session.role === "customer") return { items: await listCustomerOrders(session.sub) };
   if (session.role === "rider") return { items: await listRiderJobs(session.sub) };
-  // Opportunistic: never let a failed escalation pass become an unhandled rejection.
-  runEscalation().catch((e) => console.error("[escalation]", e));
   return listAllOrders(parseQuery(req, adminOrdersZ));
 });
 

@@ -1,9 +1,13 @@
 import { sql } from "drizzle-orm";
 import { db } from "@/db";
+import { demoMode } from "@/server/demo";
 import { handler } from "@/server/http";
+import { runEscalation } from "@/server/orders";
 
 /** Public heartbeat for the sign-in screen. Positions are coarsened to ~100 m. */
 export const GET = handler({ public: true, limit: 60 }, async () => {
+  // On a demo the landing page is usually the first thing opened, before any dashboard.
+  if (demoMode()) await runEscalation().catch((e) => console.error("[demo]", e));
   const [stats, riders, pickups] = await Promise.all([
     db.execute<{ online: number; open: number; delivered: number; avg: number }>(sql`
       select
